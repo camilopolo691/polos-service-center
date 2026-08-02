@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     width="100"
+     height="100">
+
+    <!-- Azul -->
+    <path
+        fill="#082D74"
+        d="
+        M50 10
+        A40 40 0 0 0 50 90
+        L50 74
+        A24 24 0 0 1 50 26
+        Z"/>
+
+    <!-- Naranja -->
+    <path
+        fill="#FC4F00"
+        d="
+        M50 10
+        A40 40 0 0 1 50 90
+        L50 74
+        A24 24 0 0 0 50 26
+        Z"/>
+
+    <!-- Centro azul -->
+    <path
+        fill="#082D74"
+        d="
+        M50 38
+        A12 12 0 0 0 50 62
+        L50 54
+        A4 4 0 0 1 50 46
+        Z"/>
+
+    <!-- Centro naranja -->
+    <path
+        fill="#FC4F00"
+        d="
+        M50 38
+        A12 12 0 0 1 50 62
+        L50 54
+        A4 4 0 0 0 50 46
+        Z"/>
+
+</svg>

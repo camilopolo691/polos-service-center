@@ -1,0 +1,167 @@
+---
+import Logo from "./logo/Logo.astro";
+---
+
+<header class="header">
+
+  <div class="container">
+
+    <Logo />
+
+    <nav>
+
+      <a href="#">Inicio</a>
+
+      <a href="#servicios">Servicios</a>
+
+      <a href="#nosotros">Nosotros</a>
+
+      <a href="#galeria">Galería</a>
+
+      <a href="#contacto">Contacto</a>
+
+    </nav>
+
+    <a
+      href="https://wa.me/573161960033"
+      class="button">
+
+      Escríbenos
+
+    </a>
+
+  </div>
+
+</header>
+
+<style>
+
+.header{
+
+  position:sticky;
+
+  top:0;
+
+  z-index:999;
+
+  background:rgba(255,255,255,.95);
+
+  backdrop-filter:blur(12px);
+
+  border-bottom:1px solid rgba(8,45,116,.08);
+
+}
+
+.container{
+
+  width:min(var(--container),92%);
+
+  margin:auto;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  min-height:84px;
+
+}
+
+nav{
+
+  display:flex;
+
+  gap:34px;
+
+}
+
+nav a{
+
+  position:relative;
+
+  text-decoration:none;
+
+  color:var(--primary);
+
+  font-weight:600;
+
+  transition:var(--transition);
+
+}
+
+nav a::after{
+
+  content:"";
+
+  position:absolute;
+
+  left:0;
+
+  bottom:-8px;
+
+  width:0;
+
+  height:2px;
+
+  background:var(--accent);
+
+  transition:var(--transition);
+
+}
+
+nav a:hover{
+
+  color:var(--accent);
+
+}
+
+nav a:hover::after{
+
+  width:100%;
+
+}
+
+.button{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:14px 26px;
+
+  background:var(--accent);
+
+  color:var(--white);
+
+  text-decoration:none;
+
+  border-radius:999px;
+
+  font-weight:700;
+
+  transition:var(--transition);
+
+}
+
+.button:hover{
+
+  background:var(--accent-dark);
+
+  transform:translateY(-2px);
+
+}
+
+@media (max-width:900px){
+
+  nav{
+
+    display:none;
+
+  }
+
+}
+
+</style>
