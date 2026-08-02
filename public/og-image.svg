@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#082D74" />
+  <path d="M210 104A196 196 0 0 0 210 496" fill="none" stroke="#FFFFFF" stroke-width="38" />
+  <path d="M210 104A196 196 0 0 1 210 496" fill="none" stroke="#FC4F00" stroke-width="38" />
+  <path d="M210 221A79 79 0 0 0 210 379" fill="none" stroke="#FFFFFF" stroke-width="38" />
+  <path d="M210 221A79 79 0 0 1 210 379" fill="none" stroke="#FC4F00" stroke-width="38" />
+  <rect x="191" y="0" width="38" height="630" fill="#FFFFFF" />
+  <rect x="210" y="496" width="38" height="134" fill="#FC4F00" />
+  <circle cx="210" cy="300" r="30" fill="#FFFFFF" />
+  <text x="500" y="275" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="8">PÓLOS</text>
+  <text x="506" y="360" fill="#DCE6F5" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="12">SERVICE CENTER</text>
+  <text x="506" y="430" fill="#FC4F00" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="700">Ingeniería para tu movilidad.</text>
+</svg>

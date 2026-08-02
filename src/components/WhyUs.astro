@@ -1,1 +1,84 @@
-<section></section>
+---
+import SectionTitle from "./ui/SectionTitle.astro";
+
+const points = [
+  "Diagnóstico antes de reemplazar piezas.",
+  "Procesos técnicos documentados.",
+  "Comunicación clara sobre hallazgos y alcance.",
+  "Enfoque preventivo para proteger la inversión.",
+];
+---
+
+<section id="nosotros" class="why-us">
+  <div class="container why-layout">
+    <div>
+      <SectionTitle
+        eyebrow="Por qué PÓLOS"
+        title="No vendemos reparaciones. Construimos confianza técnica."
+        description="Cada decisión parte de evidencia: medición, interpretación, criterio y validación. Esa es la diferencia entre atender un síntoma y resolver un sistema."
+      />
+    </div>
+
+    <div class="why-panel">
+      {points.map((point, index) => (
+        <div class="why-item">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <p>{point}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-us {
+    background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 70px;
+    align-items: start;
+  }
+
+  .why-panel {
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid rgba(8, 45, 116, 0.08);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .why-item {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(8, 45, 116, 0.08);
+  }
+
+  .why-item:last-child {
+    border-bottom: 0;
+  }
+
+  .why-item span {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .why-item p {
+    color: var(--black);
+    font-weight: 650;
+  }
+
+  @media (max-width: 900px) {
+    .why-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

@@ -1,46 +1,78 @@
-# Astro Starter Kit: Basics
+# PÓLOS Service Center
+
+Sitio web corporativo premium para **PÓLOS Service Center**.
+
+**Slogan:** Ingeniería para tu movilidad.
+
+## Concepto
+
+PÓLOS nace del concepto griego *pólos*: el eje alrededor del cual todo encuentra equilibrio.
+
+La web comunica diagnóstico profesional, ingeniería aplicada, tecnología, precisión y confianza.
+
+## Stack
+
+- Astro
+- HTML5
+- CSS puro
+- JavaScript solo cuando sea necesario
+
+## Identidad
+
+- Azul: `#082D74`
+- Naranja: `#FC4F00`
+- Blanco: `#FFFFFF`
+- Negro: `#202124`
+- Gris: `#6B7280`
+- Fuente: Manrope
+
+## Comandos
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Arquitectura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+  assets/
+    brand/
+      isotipo.svg
+      logo-horizontal.svg
+      logo-vertical.svg
+      logo-monochrome-black.svg
+      logo-monochrome-white.svg
+      logo-dark-bg.svg
+      logo-light-bg.svg
+      logo-responsive.svg
+  components/
+    About.astro
+    CTA.astro
+    Contact.astro
+    Footer.astro
+    Gallery.astro
+    Header.astro
+    Hero.astro
+    Process.astro
+    Services.astro
+    Stats.astro
+    WhyUs.astro
+    Logo/
+    ui/
+  layouts/
+    Layout.astro
+  pages/
+    index.astro
+  styles/
+    global.css
+public/
+  favicon.ico
+  favicon.svg
+  og-image.svg
+  robots.txt
+  sitemap.xml
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

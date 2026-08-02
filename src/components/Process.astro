@@ -1,1 +1,90 @@
-<section></section>
+---
+import SectionTitle from "./ui/SectionTitle.astro";
+
+const steps = [
+  ["01", "Recepción técnica", "Registro de síntomas, historial y condiciones de operación."],
+  ["02", "Diagnóstico", "Pruebas electrónicas, eléctricas y mecánicas según el sistema."],
+  ["03", "Informe", "Hallazgos claros, alcance de intervención y prioridades."],
+  ["04", "Intervención", "Ejecución controlada con criterio técnico y repuestos adecuados."],
+  ["05", "Validación", "Prueba final, confirmación de parámetros y entrega documentada."],
+];
+---
+
+<section id="proceso" class="process">
+  <div class="container">
+    <SectionTitle
+      eyebrow="Proceso"
+      title="Un método diseñado para reducir incertidumbre"
+      description="El vehículo se evalúa como un sistema. Cada paso existe para tomar mejores decisiones y evitar intervenciones innecesarias."
+      align="center"
+    />
+
+    <div class="process-rail">
+      {steps.map(([number, title, text]) => (
+        <article class="process-step">
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--white);
+  }
+
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid rgba(8, 45, 116, 0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .process-step {
+    min-height: 260px;
+    padding: 30px;
+    border-right: 1px solid rgba(8, 45, 116, 0.1);
+    background: var(--white);
+  }
+
+  .process-step:last-child {
+    border-right: 0;
+  }
+
+  .process-step span {
+    display: inline-flex;
+    margin-bottom: 34px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .process-step h3 {
+    font-size: 1.12rem;
+  }
+
+  .process-step p {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 1100px) {
+    .process-rail {
+      grid-template-columns: 1fr;
+    }
+
+    .process-step {
+      min-height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(8, 45, 116, 0.1);
+    }
+
+    .process-step:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

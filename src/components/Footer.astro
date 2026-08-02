@@ -1,1 +1,102 @@
-<section></section>
+---
+import Logo from "./Logo/Logo.astro";
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo theme="dark" animated />
+      <p>Ingeniería para tu movilidad. Diagnóstico, mantenimiento y soluciones técnicas para vehículos modernos.</p>
+    </div>
+
+    <div>
+      <h3>Navegación</h3>
+      <a href="#">Inicio</a>
+      <a href="#quienes-somos">Quiénes somos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <div>
+      <h3>Servicios</h3>
+      <a href="#servicios">Asistencia en ruta</a>
+      <a href="#servicios">Refill de fluidos</a>
+      <a href="#servicios">Diagnóstico eléctrico</a>
+      <a href="#servicios">Diagnóstico electrónico</a>
+    </div>
+
+    <div>
+      <h3>Contacto</h3>
+      <a href="https://wa.me/573161960033" target="_blank" rel="noopener noreferrer">+57 316 196 00 33</a>
+      <a href="mailto:polosservicecenter@gmail.com">polosservicecenter@gmail.com</a>
+      <p>Ubicación física próximamente.</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 PÓLOS Service Center.</span>
+    <span>Precisión, tecnología y confianza.</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--primary);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr repeat(3, 1fr);
+    gap: 46px;
+  }
+
+  .footer h3 {
+    margin-bottom: 18px;
+    color: var(--white);
+    font-size: 1rem;
+  }
+
+  .footer a {
+    display: block;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.76);
+    transition: var(--transition);
+  }
+
+  .footer a:hover {
+    color: var(--accent);
+  }
+
+  .footer p {
+    max-width: 360px;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 58px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .footer-grid,
+    .footer-bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

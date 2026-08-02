@@ -1,24 +1,87 @@
 ---
-import Isotipo from "../../assets/brand/isotipo.svg";
+import Isotipo from "./isotipo.astro";
+
+const {
+  size = "md",
+  variant = "horizontal",
+  theme = "light",
+  animated = false,
+} = Astro.props;
+
+const className = Astro.props.class;
+const iconSize = {
+  sm: 36,
+  md: 46,
+  lg: 62,
+}[size] ?? size;
 ---
 
-<a href="/" class="logo">
+<a
+  href="/"
+  class:list={["logo", `logo--${variant}`, `logo--${theme}`, animated && "logo--animated", className]}
+  aria-label="PÓLOS Service Center"
+>
+  <Isotipo size={iconSize} variant={theme === "dark" ? "white" : "color"} animated={animated} />
 
-    <img
-        src={Isotipo.src}
-        alt="PÓLOS Service Center"
-        class="logo-icon"/>
-
-    <div class="logo-text">
-
-        <span class="brand">
-            PÓLOS
-        </span>
-
-        <span class="subtitle">
-            Service Center
-        </span>
-
-    </div>
-
+  <div class="logo-text">
+    <span class="brand">PÓLOS</span>
+    <span class="subtitle">Service Center</span>
+  </div>
 </a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    text-decoration: none;
+    transition: transform var(--transition);
+  }
+
+  .logo--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .subtitle {
+    margin-top: 4px;
+    color: var(--gray);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .logo--dark .brand,
+  .logo--dark .subtitle {
+    color: var(--white);
+  }
+
+  .logo--mark .logo-text {
+    display: none;
+  }
+
+  .logo--animated:hover {
+    transform: translateY(-1px);
+  }
+
+  .logo--animated:hover :global(.isotipo-rings) {
+    transform: rotate(8deg);
+  }
+</style>

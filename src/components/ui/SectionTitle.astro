@@ -1,0 +1,51 @@
+---
+import Badge from "./Badge.astro";
+
+const { eyebrow, title, description, align = "left" } = Astro.props;
+const className = Astro.props.class;
+---
+
+<div class:list={["section-title", `section-title--${align}`, className]}>
+  {eyebrow && <Badge>{eyebrow}</Badge>}
+  {title && <h2>{title}</h2>}
+  {description && <p>{description}</p>}
+  <slot />
+</div>
+
+<style>
+  .section-title {
+    max-width: 760px;
+    margin-bottom: 54px;
+  }
+
+  .section-title--center {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .section-title h2 {
+    margin-top: 18px;
+    margin-bottom: 18px;
+  }
+
+  .section-title p {
+    max-width: 660px;
+  }
+
+  .section-title--center p {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  @media (max-width: 768px) {
+    .section-title,
+    .section-title--center {
+      text-align: left;
+    }
+
+    .section-title {
+      margin-bottom: 38px;
+    }
+  }
+</style>

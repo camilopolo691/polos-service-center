@@ -1,0 +1,104 @@
+---
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  external = false,
+  type = "button",
+} = Astro.props;
+
+const className = Astro.props.class;
+const target = external ? "_blank" : undefined;
+const rel = external ? "noopener noreferrer" : undefined;
+const classes = ["ui-button", `ui-button--${variant}`, `ui-button--${size}`, className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} target={target} rel={rel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .ui-button--sm {
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: 0.9rem;
+  }
+
+  .ui-button--md {
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 1rem;
+  }
+
+  .ui-button--lg {
+    min-height: 60px;
+    padding: 0 34px;
+    font-size: 1.05rem;
+  }
+
+  .ui-button--primary {
+    background: var(--accent);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ui-button--primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .ui-button--secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+
+  .ui-button--secondary:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .ui-button--ghost {
+    background: rgba(8, 45, 116, 0.06);
+    color: var(--primary);
+  }
+
+  .ui-button--ghost:hover {
+    background: rgba(8, 45, 116, 0.1);
+    color: var(--accent);
+  }
+
+  .ui-button:focus-visible {
+    outline: 3px solid rgba(252, 79, 0, 0.3);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 480px) {
+    .ui-button {
+      width: 100%;
+    }
+  }
+</style>

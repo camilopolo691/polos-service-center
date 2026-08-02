@@ -1,0 +1,96 @@
+---
+import Button from "./ui/Button.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+
+const contact = [
+  ["WhatsApp", "+57 316 196 00 33", "https://wa.me/573161960033"],
+  ["Teléfono", "+57 316 196 00 33", "tel:+573161960033"],
+  ["Correo", "polosservicecenter@gmail.com", "mailto:polosservicecenter@gmail.com"],
+];
+---
+
+<section id="contacto" class="contact">
+  <div class="container contact-layout">
+    <SectionTitle
+      eyebrow="Contacto"
+      title="Hablemos del sistema que quieres revisar"
+      description="Cuéntanos qué sucede con tu vehículo o flota. Te orientaremos con un enfoque técnico, claro y profesional."
+    />
+
+    <div class="contact-panel">
+      {contact.map(([label, value, href]) => (
+        <a class="contact-item" href={href}>
+          <span>{label}</span>
+          <strong>{value}</strong>
+        </a>
+      ))}
+
+      <div class="location-note">
+        <span>Ubicación</span>
+        <p>Estructura preparada para agregar sede física y mapa próximamente.</p>
+      </div>
+
+      <Button href="https://wa.me/573161960033" size="lg" external>
+        Escribir por WhatsApp
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--light);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    gap: 68px;
+    align-items: start;
+  }
+
+  .contact-panel {
+    display: grid;
+    gap: 16px;
+    padding: 34px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-item,
+  .location-note {
+    padding: 22px;
+    border: 1px solid rgba(8, 45, 116, 0.08);
+    border-radius: 14px;
+    transition: var(--transition);
+  }
+
+  .contact-item:hover {
+    border-color: rgba(252, 79, 0, 0.34);
+    transform: translateY(-2px);
+  }
+
+  .contact-item span,
+  .location-note span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gray);
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-item strong {
+    color: var(--primary);
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>

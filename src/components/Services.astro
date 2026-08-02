@@ -1,1 +1,137 @@
-<section></section>
+---
+import Card from "./ui/Card.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+
+const services = [
+  ["Asistencia en ruta", "Mecánica rápida para resolver imprevistos operativos con criterio técnico y atención oportuna."],
+  ["Refill profesional de fluidos", "Reposición controlada de fluidos para preservar rendimiento, protección y funcionamiento óptimo."],
+  ["Cambio de aceite y filtros", "Servicio preventivo con selección adecuada de lubricantes, filtros y periodicidad de mantenimiento."],
+  ["Lubricación de componentes", "Protección de piezas móviles para reducir desgaste, ruido y pérdida de eficiencia mecánica."],
+  ["Diagnóstico eléctrico", "Medición de alimentación, tierras, consumos, continuidad, sensores y actuadores."],
+  ["Diagnóstico electrónico", "Lectura e interpretación de módulos, códigos, parámetros y comunicación entre sistemas."],
+  ["Reparaciones correctivas menores", "Correcciones puntuales con diagnóstico previo, ejecución ordenada y validación posterior."],
+  ["Carga de batería", "Evaluación, recuperación de carga y comprobación del sistema eléctrico asociado."],
+  ["Inicio del vehículo", "Soporte técnico para arranque seguro, revisión básica y orientación del siguiente paso."],
+  ["Servicios especializados", "Soluciones técnicas para necesidades particulares de flotas, empresas y clientes particulares."],
+];
+---
+
+<section id="servicios" class="services">
+  <div class="container">
+    <SectionTitle
+      eyebrow="Servicios"
+      title="Mantenimiento profesional con criterio de ingeniería"
+      description="Cada servicio está pensado para devolver precisión, equilibrio y confiabilidad al vehículo, evitando intervenciones innecesarias."
+    />
+
+    <div class="services-grid">
+      {services.map(([title, text], index) => (
+        <Card interactive class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="15" />
+              <path d="M24 9v30" />
+              <path d="M12 24h24" />
+              <path d="M34 14l-20 20" />
+            </svg>
+          </div>
+          <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--white);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 22px;
+  }
+
+  .service-card {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 34px;
+    width: 44px;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left;
+    transition: var(--transition);
+  }
+
+  .service-card:hover::before {
+    width: calc(100% - 68px);
+  }
+
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: rgba(8, 45, 116, 0.06);
+    color: var(--primary);
+    transition: var(--transition);
+  }
+
+  .service-card:hover .service-icon {
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  .service-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-number {
+    display: inline-flex;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .service-card h3 {
+    font-size: 1.12rem;
+  }
+
+  .service-card p {
+    font-size: 0.96rem;
+  }
+
+  @media (max-width: 1180px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      min-height: auto;
+    }
+  }
+</style>

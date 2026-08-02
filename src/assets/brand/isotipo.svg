@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="polos-isotipo-title">
+  <title id="polos-isotipo-title">PÓLOS Service Center isotipo</title>
+  <g class="polos-mark" fill="none" stroke-linecap="butt" stroke-linejoin="round">
+    <path class="polos-outer-left" d="M500 199A301 301 0 0 0 500 801" stroke="#082D74" stroke-width="58" />
+    <path class="polos-outer-right" d="M500 199A301 301 0 0 1 500 801" stroke="#FC4F00" stroke-width="58" />
+    <path class="polos-inner-left" d="M500 379A121 121 0 0 0 500 621" stroke="#082D74" stroke-width="58" />
+    <path class="polos-inner-right" d="M500 379A121 121 0 0 1 500 621" stroke="#FC4F00" stroke-width="58" />
+  </g>
+  <rect class="polos-axis" x="471" y="0" width="58" height="1000" fill="#000000" />
+  <rect class="polos-lower-leg" x="500" y="801" width="58" height="199" fill="#FC4F00" />
+  <circle class="polos-core" cx="500" cy="500" r="46" fill="#000000" />
+</svg>

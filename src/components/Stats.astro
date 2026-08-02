@@ -1,1 +1,65 @@
-<section></section>
+---
+const stats = [
+  ["100%", "diagnóstico orientado a evidencia"],
+  ["5", "etapas de control técnico"],
+  ["24h", "canal de contacto inicial"],
+  ["360°", "visión electrónica, eléctrica y mecánica"],
+];
+---
+
+<section class="stats" aria-label="Indicadores de servicio">
+  <div class="container stats-grid">
+    {stats.map(([value, label]) => (
+      <div class="stat">
+        <strong>{value}</strong>
+        <span>{label}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stats {
+    padding: 72px 0;
+    background: var(--primary);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .stat {
+    padding: 36px 28px;
+    background: var(--primary);
+  }
+
+  .stat strong {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--white);
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1;
+  }
+
+  .stat span {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 650;
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

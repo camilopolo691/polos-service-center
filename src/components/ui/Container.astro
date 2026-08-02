@@ -1,0 +1,25 @@
+---
+const { as = "div", size = "default" } = Astro.props;
+const Tag = as;
+const className = Astro.props.class;
+---
+
+<Tag class:list={["ui-container", `ui-container--${size}`, className]}>
+  <slot />
+</Tag>
+
+<style>
+  .ui-container {
+    width: min(var(--container), 92%);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .ui-container--narrow {
+    width: min(920px, 92%);
+  }
+
+  .ui-container--wide {
+    width: min(1360px, 92%);
+  }
+</style>

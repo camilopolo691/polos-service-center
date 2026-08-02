@@ -1,1 +1,108 @@
-<section></section>
+---
+import SectionTitle from "./ui/SectionTitle.astro";
+---
+
+<section id="quienes-somos" class="about">
+  <div class="container about-layout">
+    <div>
+      <SectionTitle
+        eyebrow="Quiénes somos"
+        title="El eje técnico que devuelve equilibrio al vehículo"
+        description="PÓLOS Service Center nace inspirado en el concepto griego pólos: el eje alrededor del cual todo funciona en armonía."
+      />
+
+      <div class="about-copy">
+        <p>
+          Entendemos el vehículo como un sistema donde cada componente debe trabajar con precisión, equilibrio y confiabilidad.
+        </p>
+        <p>
+          Nuestra experiencia proviene del mantenimiento de flotas vehiculares empresariales sometidas a altos estándares de calidad, disponibilidad y confiabilidad operativa.
+        </p>
+        <p>
+          Hoy ponemos ese conocimiento al servicio de empresas y particulares que buscan mantenimiento profesional, diagnóstico técnico y atención personalizada.
+        </p>
+      </div>
+    </div>
+
+    <aside class="about-panel" aria-label="Principios de PÓLOS">
+      <span>πólos</span>
+      <h3>Precisión que ordena el sistema.</h3>
+      <p>
+        No nos limitamos a reparar averías. Aplicamos diagnóstico, ingeniería y procesos orientados a devolver funcionamiento óptimo.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 18px;
+    max-width: 760px;
+  }
+
+  .about-panel {
+    position: relative;
+    min-height: 420px;
+    padding: 44px;
+    border-radius: var(--radius);
+    background: var(--primary);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-panel::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    bottom: -110px;
+    width: 320px;
+    height: 320px;
+    border: 58px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+  }
+
+  .about-panel span {
+    display: block;
+    margin-bottom: 80px;
+    color: var(--accent);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .about-panel h3,
+  .about-panel p {
+    position: relative;
+    color: var(--white);
+  }
+
+  .about-panel h3 {
+    max-width: 360px;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .about-panel p {
+    max-width: 380px;
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  @media (max-width: 900px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
