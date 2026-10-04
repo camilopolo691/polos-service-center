@@ -1,11 +1,17 @@
 ---
 import Logo from "./Logo/Logo.astro";
+
+const socialLinks = [
+  ["Instagram", "https://www.instagram.com/polos.service?stkn=b2k1bGExMzdybXI5"],
+  ["TikTok", "https://tiktok.com/@polos.service"],
+  ["Facebook", "https://www.facebook.com/share/18QETPHoQ8/"],
+];
 ---
 
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Logo theme="dark" animated />
+      <Logo theme="dark" />
       <p>Ingeniería para tu movilidad. Diagnóstico, mantenimiento y soluciones técnicas para vehículos modernos.</p>
     </div>
 
@@ -21,17 +27,22 @@ import Logo from "./Logo/Logo.astro";
 
     <div>
       <h3>Servicios</h3>
-      <a href="#servicios">Asistencia en ruta</a>
-      <a href="#servicios">Refill de fluidos</a>
-      <a href="#servicios">Diagnóstico eléctrico</a>
-      <a href="#servicios">Diagnóstico electrónico</a>
+      <a href="#servicios">Asistencia en ruta (carro taller)</a>
+      <a href="#servicios">Mantenimiento preventivo</a>
+      <a href="#servicios">Mantenimiento correctivo</a>
+      <a href="#servicios">Servicios especializados</a>
     </div>
 
     <div>
       <h3>Contacto</h3>
       <a href="https://wa.me/573161960033" target="_blank" rel="noopener noreferrer">+57 316 196 00 33</a>
       <a href="mailto:polosservicecenter@gmail.com">polosservicecenter@gmail.com</a>
-      <p>Ubicación física próximamente.</p>
+      <h3 class="social-heading">Redes sociales</h3>
+      <div class="social-links">
+        {socialLinks.map(([name, href]) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true">↗</span></a>
+        ))}
+      </div>
     </div>
   </div>
 
@@ -56,6 +67,26 @@ import Logo from "./Logo/Logo.astro";
     margin-bottom: 18px;
     color: var(--white);
     font-size: 1rem;
+  }
+
+  .footer .social-heading {
+    margin-top: 24px;
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .social-links a span {
+    color: var(--accent);
   }
 
   .footer a {

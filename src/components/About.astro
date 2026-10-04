@@ -16,20 +16,25 @@ import SectionTitle from "./ui/SectionTitle.astro";
           Entendemos el vehículo como un sistema donde cada componente debe trabajar con precisión, equilibrio y confiabilidad.
         </p>
         <p>
-          Nuestra experiencia proviene del mantenimiento de flotas vehiculares empresariales sometidas a altos estándares de calidad, disponibilidad y confiabilidad operativa.
-        </p>
-        <p>
           Hoy ponemos ese conocimiento al servicio de empresas y particulares que buscan mantenimiento profesional, diagnóstico técnico y atención personalizada.
         </p>
       </div>
     </div>
 
-    <aside class="about-panel" aria-label="Principios de PÓLOS">
-      <span>πólos</span>
-      <h3>Precisión que ordena el sistema.</h3>
-      <p>
-        No nos limitamos a reparar averías. Aplicamos diagnóstico, ingeniería y procesos orientados a devolver funcionamiento óptimo.
-      </p>
+    <aside class="about-panels" aria-label="PÓLOS, ingeniería para tu movilidad">
+      <article class="about-panel">
+        <span class="about-kicker">PÓLOS</span>
+        <h3>Precisión que ordena el sistema.</h3>
+        <p>No nos limitamos a reparar averías. Aplicamos diagnóstico, ingeniería y procesos orientados a devolver funcionamiento óptimo.</p>
+        <span class="about-watermark" aria-hidden="true"></span>
+      </article>
+
+      <article class="about-panel about-panel-secondary">
+        <span class="about-kicker">Experiencia operativa</span>
+        <h3>De flotas empresariales a cada viaje.</h3>
+        <p>Experiencia en mantenimiento de flotas con altos estándares de calidad, disponibilidad y confiabilidad, ahora al servicio de empresas y particulares.</p>
+        <span class="about-watermark" aria-hidden="true"></span>
+      </article>
     </aside>
   </div>
 </section>
@@ -41,9 +46,14 @@ import SectionTitle from "./ui/SectionTitle.astro";
 
   .about-layout {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr 0.9fr;
     gap: 70px;
     align-items: center;
+  }
+
+  .about-panels {
+    display: grid;
+    gap: 16px;
   }
 
   .about-copy {
@@ -54,50 +64,68 @@ import SectionTitle from "./ui/SectionTitle.astro";
 
   .about-panel {
     position: relative;
-    min-height: 420px;
-    padding: 44px;
-    border-radius: var(--radius);
+    min-height: 280px;
+    padding: 34px;
+    border-radius: 10px;
     background: var(--primary);
     overflow: hidden;
     box-shadow: var(--shadow-lg);
+    isolation: isolate;
   }
 
-  .about-panel::after {
+  .about-panel-secondary {
+    background: #0b367f;
+  }
+
+  .about-watermark {
     content: "";
     position: absolute;
-    right: -90px;
-    bottom: -110px;
-    width: 320px;
-    height: 320px;
-    border: 58px solid rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
+    z-index: -1;
+    right: -68px;
+    bottom: -112px;
+    width: 300px;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(38, 119, 232, 0.28), rgba(252, 79, 0, 0.22));
+    filter: blur(2px);
+    -webkit-mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+    mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
   }
 
-  .about-panel span {
+  .about-panel .about-kicker {
+    position: relative;
+    z-index: 1;
     display: block;
-    margin-bottom: 80px;
-    color: var(--accent);
-    font-size: 4rem;
+    margin-bottom: 46px;
+    color: #ff9b70;
+    font-size: 0.8rem;
     font-weight: 800;
-    line-height: 1;
+    text-transform: uppercase;
   }
 
   .about-panel h3,
   .about-panel p {
     position: relative;
+    z-index: 1;
     color: var(--white);
   }
 
   .about-panel h3 {
-    max-width: 360px;
-    font-size: 2rem;
+    max-width: 420px;
+    font-size: 1.55rem;
     line-height: 1.15;
   }
 
   .about-panel p {
-    max-width: 380px;
-    margin-top: 18px;
+    max-width: 460px;
+    margin-top: 12px;
     color: rgba(255, 255, 255, 0.76);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 1200px) {
+    .about-layout {
+      gap: 40px;
+    }
   }
 
   @media (max-width: 900px) {

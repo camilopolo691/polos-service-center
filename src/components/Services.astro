@@ -1,19 +1,86 @@
 ---
-import Card from "./ui/Card.astro";
 import SectionTitle from "./ui/SectionTitle.astro";
 
 const services = [
-  ["Asistencia en ruta", "Mecánica rápida para resolver imprevistos operativos con criterio técnico y atención oportuna."],
-  ["Refill profesional de fluidos", "Reposición controlada de fluidos para preservar rendimiento, protección y funcionamiento óptimo."],
-  ["Cambio de aceite y filtros", "Servicio preventivo con selección adecuada de lubricantes, filtros y periodicidad de mantenimiento."],
-  ["Lubricación de componentes", "Protección de piezas móviles para reducir desgaste, ruido y pérdida de eficiencia mecánica."],
-  ["Diagnóstico eléctrico", "Medición de alimentación, tierras, consumos, continuidad, sensores y actuadores."],
-  ["Diagnóstico electrónico", "Lectura e interpretación de módulos, códigos, parámetros y comunicación entre sistemas."],
-  ["Reparaciones correctivas menores", "Correcciones puntuales con diagnóstico previo, ejecución ordenada y validación posterior."],
-  ["Carga de batería", "Evaluación, recuperación de carga y comprobación del sistema eléctrico asociado."],
-  ["Inicio del vehículo", "Soporte técnico para arranque seguro, revisión básica y orientación del siguiente paso."],
-  ["Servicios especializados", "Soluciones técnicas para necesidades particulares de flotas, empresas y clientes particulares."],
+  {
+    id: "carro-taller",
+    title: "Asistencia en ruta (carro taller)",
+    summary: "Mecánica rápida y a domicilio para resolver imprevistos operativos con criterio técnico y atención oportuna.",
+    image: "/images/services/asistencia-en-ruta.jpg",
+    details: [
+      {
+        title: "Asistencia básica en carretera",
+        items: ["Cambio de llanta, paso de corriente, revisión de niveles y ajustes menores."],
+        description: "Si tu vehículo presenta un sonido extraño o una anomalía durante la marcha, realizaremos una revisión inicial para determinar qué puede estar ocurriendo.",
+      },
+      {
+        title: "Diagnóstico eléctrico",
+        description: "Evaluación de batería y sistema de carga; revisión de luces, sistema de alta e inyección de combustible, junto con el funcionamiento de los principales componentes de control electrónico del vehículo.",
+      },
+      {
+        title: "Diagnóstico mecánico",
+        items: [
+          "Soporte técnico para un arranque seguro, revisión básica y orientación del siguiente paso.",
+          "Evaluación especializada en el sitio, con herramientas profesionales y aliados estratégicos para el suministro de repuestos originales y homologados.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "preventivo",
+    title: "Mantenimiento preventivo y alistamiento para viajes",
+    summary: "Mantenimiento y revisión de sistemas clave para preparar tu vehículo para el camino.",
+    image: "/images/services/mantenimiento-preventivo.jpg",
+    details: [
+      {
+        title: "Cambio de aceite y filtros",
+        description: "Servicio preventivo con selección adecuada de lubricantes, filtros y periodicidad de mantenimiento, incluido el reinicio del indicador de mantenimiento (oil reset).",
+      },
+      {
+        title: "Lubricación de componentes móviles",
+        description: "Lubricación de piezas móviles para reducir el desgaste y la pérdida de eficiencia mecánica.",
+      },
+      {
+        title: "Reposición de fluidos",
+        description: "Verificación y reposición de niveles de aceite, refrigerante, líquido de frenos, dirección y otros fluidos necesarios para el correcto funcionamiento del vehículo.",
+      },
+      {
+        title: "Mantenimiento y revisión de frenos",
+        description: "Revisión, limpieza y cambio de pastillas, junto con diagnóstico de sensores ABS y EPB y reinicio electrónico de estos sistemas cuando sea necesario.",
+      },
+    ],
+  },
+  {
+    id: "correctivo",
+    title: "Mantenimiento correctivo y diagnóstico electrónico avanzado",
+    summary: "Herramientas de diagnóstico y criterio técnico para encontrar y atender fallas.",
+    image: "/images/services/mantenimiento-correctivo.jpg",
+    details: [
+      {
+        title: "Escáner, datos en vivo y análisis de DTC",
+        description: "Lectura de códigos de falla, análisis de parámetros en tiempo real y orientación para identificar el origen de la falla.",
+      },
+      {
+        title: "Reparaciones menores",
+        description: "Solución de fallas y ajustes básicos que puedan realizarse directamente en el lugar utilizando herramienta especializada.",
+      },
+      {
+        title: "Pruebas con osciloscopio y multímetro",
+        description: "Revisión de pulsos, señales y parámetros eléctricos para un diagnóstico electrónico más preciso.",
+      },
+    ],
+  },
+  {
+    id: "especializados",
+    title: "Servicios especializados",
+    summary: "Soluciones técnicas personalizadas para vehículos y flotas con necesidades particulares.",
+    image: "/images/services/servicios-especializados.jpg",
+    description: "Soluciones técnicas personalizadas para vehículos y flotas, adaptadas a las necesidades específicas de cada cliente, con atención especializada y alternativas orientadas a resolver requerimientos particulares.",
+  },
 ];
+
+const whatsappHref = (title: string) =>
+  `https://wa.me/573161960033?text=${encodeURIComponent(`Hola, quisiera consultar sobre ${title}.`)}`;
 ---
 
 <section id="servicios" class="services">
@@ -21,28 +88,82 @@ const services = [
     <SectionTitle
       eyebrow="Servicios"
       title="Mantenimiento profesional con criterio de ingeniería"
-      description="Cada servicio está pensado para devolver precisión, equilibrio y confiabilidad al vehículo, evitando intervenciones innecesarias."
+      description="Soluciones agrupadas para acompañar cada etapa de operación de tu vehículo o flota."
     />
 
     <div class="services-grid">
-      {services.map(([title, text], index) => (
-        <Card interactive class="service-card">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48">
-              <circle cx="24" cy="24" r="15" />
-              <path d="M24 9v30" />
-              <path d="M12 24h24" />
-              <path d="M34 14l-20 20" />
-            </svg>
-          </div>
-          <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </Card>
+      {services.map((service, index) => (
+        <button
+          class="service-card"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls={`service-dialog-${service.id}`}
+          aria-describedby={`service-summary-${service.id}`}
+          data-dialog-id={`service-dialog-${service.id}`}
+          style={`--service-image: url("${service.image}")`}
+        >
+          <span class="service-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span class="service-kicker">Servicio {String(index + 1).padStart(2, "0")}</span>
+          <span class="service-title">{service.title}</span>
+          <span class="service-summary" id={`service-summary-${service.id}`}>{service.summary}</span>
+          <span class="service-action">Ver detalles <span aria-hidden="true">↗</span></span>
+        </button>
       ))}
     </div>
   </div>
+
+  {services.map((service) => (
+    <dialog class="service-dialog" id={`service-dialog-${service.id}`} aria-labelledby={`dialog-title-${service.id}`}>
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <span class="dialog-kicker">PÓLOS Service Center</span>
+            <h2 id={`dialog-title-${service.id}`}>{service.title}</h2>
+          </div>
+          <form method="dialog">
+            <button class="dialog-close" aria-label="Cerrar detalles">×</button>
+          </form>
+        </header>
+
+        {service.details ? (
+          <div class="dialog-details">
+            {service.details.map((detail) => (
+              <article class="detail-item">
+                <h3>{detail.title}</h3>
+                {detail.items && (
+                  <ul>
+                    {detail.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                )}
+                {detail.description && <p>{detail.description}</p>}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="dialog-description">{service.description}</p>
+        )}
+
+        <a class="dialog-whatsapp" href={whatsappHref(service.title)} target="_blank" rel="noopener noreferrer">
+          Consultar por WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </dialog>
+  ))}
 </section>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>("[data-dialog-id]");
+
+  triggers.forEach((trigger) => {
+    const dialog = document.getElementById(trigger.dataset.dialogId ?? "");
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    trigger.addEventListener("click", () => dialog.showModal());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
 
 <style>
   .services {
@@ -51,78 +172,237 @@ const services = [
 
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
 
   .service-card {
     position: relative;
-    min-height: 300px;
+    display: flex;
+    min-width: 0;
+    min-height: 360px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
     overflow: hidden;
+    padding: 36px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--white);
+    font: inherit;
+    text-align: left;
+    isolation: isolate;
+    cursor: pointer;
+  }
+
+  .service-card::before,
+  .service-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
   }
 
   .service-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 34px;
-    width: 44px;
-    height: 3px;
-    background: var(--accent);
-    transform-origin: left;
-    transition: var(--transition);
+    background: var(--service-image) center 46% / cover no-repeat;
+    filter: blur(3px);
+    transform: scale(1.04);
+    transition: transform 500ms ease;
   }
 
-  .service-card:hover::before {
-    width: calc(100% - 68px);
+  .service-card::after {
+    background: linear-gradient(90deg, rgba(8, 31, 75, 0.91), rgba(8, 45, 116, 0.66) 55%, rgba(8, 45, 116, 0.32));
   }
 
-  .service-icon {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 24px;
-    border-radius: 16px;
-    background: rgba(8, 45, 116, 0.06);
-    color: var(--primary);
-    transition: var(--transition);
+  .service-card:hover::before,
+  .service-card:focus-visible::before {
+    transform: scale(1.09);
   }
 
-  .service-card:hover .service-icon {
-    background: var(--primary);
-    color: var(--white);
-  }
-
-  .service-icon svg {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .service-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
   }
 
   .service-number {
-    display: inline-flex;
-    margin-bottom: 14px;
-    color: var(--accent);
+    position: absolute;
+    z-index: 1;
+    top: 28px;
+    left: 28px;
+    display: grid;
+    width: 76px;
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--white);
+    font-size: 1.15rem;
     font-weight: 800;
   }
 
-  .service-card h3 {
-    font-size: 1.12rem;
+  .service-number::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(64, 146, 255, 0.42), rgba(252, 79, 0, 0.32));
+    content: "";
+    opacity: 0.62;
+    filter: blur(1px);
+    -webkit-mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+    mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
   }
 
-  .service-card p {
-    font-size: 0.96rem;
+  .service-kicker,
+  .service-title,
+  .service-summary,
+  .service-action {
+    position: relative;
+    z-index: 1;
   }
 
-  @media (max-width: 1180px) {
-    .services-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  .service-kicker,
+  .dialog-kicker {
+    color: #ff9b70;
+    font-size: 0.77rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .service-title {
+    max-width: 640px;
+    margin-top: 8px;
+    color: var(--white);
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .service-summary {
+    max-width: 560px;
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .service-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--white);
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .service-action span {
+    color: #ff9b70;
+    font-size: 1.1rem;
+  }
+
+  .service-dialog {
+    width: min(680px, calc(100% - 28px));
+    max-width: none;
+    max-height: min(88vh, 900px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 12px;
+    color: var(--black);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  }
+
+  .service-dialog::backdrop {
+    background: rgba(5, 17, 40, 0.72);
+    backdrop-filter: blur(3px);
+  }
+
+  .dialog-shell {
+    padding: 34px;
+  }
+
+  .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(8, 45, 116, 0.12);
+  }
+
+  .dialog-kicker {
+    color: var(--accent);
+  }
+
+  .dialog-header h2 {
+    max-width: 520px;
+    margin-top: 6px;
+    color: var(--primary);
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .dialog-close {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(8, 45, 116, 0.18);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .dialog-details {
+    display: grid;
+    gap: 22px;
+    padding: 24px 0;
+  }
+
+  .detail-item h3 {
+    color: var(--primary);
+    font-size: 1.08rem;
+  }
+
+  .detail-item p,
+  .detail-item li,
+  .dialog-description {
+    color: var(--gray);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .detail-item p,
+  .detail-item ul {
+    margin-top: 8px;
+  }
+
+  .detail-item ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+  }
+
+  .dialog-description {
+    padding: 26px 0;
+  }
+
+  .dialog-whatsapp {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--white);
+    font-weight: 800;
+    text-decoration: none;
   }
 
   @media (max-width: 760px) {
@@ -131,7 +411,22 @@ const services = [
     }
 
     .service-card {
-      min-height: auto;
+      min-height: 330px;
+      padding: 28px;
+    }
+
+    .service-title {
+      font-size: 1.48rem;
+    }
+
+    .dialog-shell {
+      padding: 24px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card::before {
+      transition: none;
     }
   }
 </style>

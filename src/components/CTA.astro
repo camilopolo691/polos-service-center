@@ -4,7 +4,7 @@ import Button from "./ui/Button.astro";
 
 <section id="agenda" class="cta">
   <div class="container cta-box">
-    <div>
+    <div class="cta-content">
       <span>Agenda una evaluación técnica</span>
       <h2>Tu vehículo necesita precisión, no suposiciones.</h2>
       <p>
@@ -15,6 +15,7 @@ import Button from "./ui/Button.astro";
     <Button href="https://wa.me/573161960033" size="lg" external>
       Hablar por WhatsApp
     </Button>
+    <span class="cta-watermark" aria-hidden="true"></span>
   </div>
 </section>
 
@@ -24,6 +25,7 @@ import Button from "./ui/Button.astro";
   }
 
   .cta-box {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 36px;
@@ -34,9 +36,31 @@ import Button from "./ui/Button.astro";
       linear-gradient(135deg, rgba(8, 45, 116, 0.96), rgba(8, 45, 116, 0.88)),
       var(--primary);
     box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    isolation: isolate;
   }
 
-  .cta span {
+  .cta-content,
+  .cta-box :global(a.button) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-watermark {
+    position: absolute;
+    z-index: -1;
+    right: 8%;
+    top: 50%;
+    width: min(44%, 360px);
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(38, 119, 232, 0.28), rgba(252, 79, 0, 0.2));
+    filter: blur(2px);
+    transform: translateY(-50%);
+    -webkit-mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+    mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+  }
+
+  .cta-content > span {
     display: inline-flex;
     margin-bottom: 14px;
     color: var(--accent);

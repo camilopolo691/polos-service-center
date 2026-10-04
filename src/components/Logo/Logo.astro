@@ -21,11 +21,12 @@ const iconSize = {
   class:list={["logo", `logo--${variant}`, `logo--${theme}`, animated && "logo--animated", className]}
   aria-label="PÓLOS Service Center"
 >
-  <Isotipo size={iconSize} variant={theme === "dark" ? "white" : "color"} animated={animated} />
+  <Isotipo size={iconSize} variant="color" animated={animated} />
 
   <div class="logo-text">
     <span class="brand">PÓLOS</span>
     <span class="subtitle">Service Center</span>
+    <span class="tagline">Ingeniería para tu movilidad.</span>
   </div>
 </a>
 
@@ -68,9 +69,22 @@ const iconSize = {
     text-transform: uppercase;
   }
 
+  .tagline {
+    margin-top: 5px;
+    color: var(--gray);
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
   .logo--dark .brand,
-  .logo--dark .subtitle {
+  .logo--dark .subtitle,
+  .logo--dark .tagline {
     color: var(--white);
+  }
+
+  .logo--dark :global(.isotipo) {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.22));
   }
 
   .logo--mark .logo-text {
@@ -81,7 +95,9 @@ const iconSize = {
     transform: translateY(-1px);
   }
 
-  .logo--animated:hover :global(.isotipo-rings) {
-    transform: rotate(8deg);
+  @media (max-width: 560px) {
+    .tagline {
+      display: none;
+    }
   }
 </style>

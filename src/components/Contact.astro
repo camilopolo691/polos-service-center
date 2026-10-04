@@ -25,14 +25,10 @@ const contact = [
         </a>
       ))}
 
-      <div class="location-note">
-        <span>Ubicación</span>
-        <p>Estructura preparada para agregar sede física y mapa próximamente.</p>
-      </div>
-
       <Button href="https://wa.me/573161960033" size="lg" external>
         Escribir por WhatsApp
       </Button>
+      <span class="contact-watermark" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -50,16 +46,38 @@ const contact = [
   }
 
   .contact-panel {
+    position: relative;
     display: grid;
     gap: 16px;
     padding: 34px;
-    border-radius: var(--radius);
+    overflow: hidden;
+    border-radius: 10px;
     background: var(--white);
     box-shadow: var(--shadow-md);
+    isolation: isolate;
   }
 
   .contact-item,
-  .location-note {
+  .contact-panel :global(a.button),
+  .contact-watermark {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-watermark {
+    position: absolute;
+    z-index: -1;
+    right: -42px;
+    bottom: -76px;
+    width: 225px;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(38, 119, 232, 0.2), rgba(252, 79, 0, 0.17));
+    filter: blur(2px);
+    -webkit-mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+    mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+  }
+
+  .contact-item {
     padding: 22px;
     border: 1px solid rgba(8, 45, 116, 0.08);
     border-radius: 14px;
@@ -71,8 +89,7 @@ const contact = [
     transform: translateY(-2px);
   }
 
-  .contact-item span,
-  .location-note span {
+  .contact-item span {
     display: block;
     margin-bottom: 8px;
     color: var(--gray);

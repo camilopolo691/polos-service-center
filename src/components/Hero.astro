@@ -1,4 +1,10 @@
 <section class="hero">
+  <div class="hero-images" aria-hidden="true">
+    <span class="hero-image" style="--hero-image: url('/images/hero/diagnostico-electronico.png'); --image-delay: 0s"></span>
+    <span class="hero-image" style="--hero-image: url('/images/hero/atencion-tecnica.png'); --image-delay: 4.5s"></span>
+    <span class="hero-image" style="--hero-image: url('/images/hero/diagnostico-avanzado.png'); --image-delay: 9s"></span>
+    <span class="hero-image" style="--hero-image: url('/images/hero/asistencia-en-ruta.png'); --image-delay: 13.5s"></span>
+  </div>
   <div class="container">
     <span class="tag">
       INGENIERÍA • PRECISIÓN • TECNOLOGÍA
@@ -23,3 +29,77 @@
     </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-images,
+  .hero-image,
+  .hero-image::before,
+  .hero-image::after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-images {
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    opacity: 0;
+    animation: hero-image-cycle 18s linear infinite;
+    animation-delay: var(--image-delay);
+  }
+
+  .hero-image::before,
+  .hero-image::after {
+    content: "";
+  }
+
+  .hero-image::before {
+    background: var(--hero-image) center 48% / cover no-repeat;
+    filter: blur(1px);
+    transform: scale(1.04);
+  }
+
+  .hero-image::after {
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.64) 60%, rgba(255, 255, 255, 0.72));
+  }
+
+  @keyframes hero-image-cycle {
+    0% { opacity: 0; }
+    2%, 23% { opacity: 1; }
+    27%, 100% { opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-image::before {
+      background-position: 44% center;
+      filter: blur(1px);
+    }
+
+    .hero-image::after {
+      background: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-image {
+      animation: none;
+    }
+
+    .hero-image:first-child {
+      opacity: 1;
+    }
+  }
+</style>

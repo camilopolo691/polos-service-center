@@ -20,12 +20,17 @@ const points = [
     </div>
 
     <div class="why-panel">
+      <div class="why-panel-heading">
+        <span>Cómo trabajamos</span>
+        <h3>Ingeniería aplicada a cada decisión.</h3>
+      </div>
       {points.map((point, index) => (
         <div class="why-item">
           <span>{String(index + 1).padStart(2, "0")}</span>
           <p>{point}</p>
         </div>
       ))}
+      <span class="why-watermark" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -43,13 +48,49 @@ const points = [
   }
 
   .why-panel {
+    position: relative;
     display: grid;
     gap: 18px;
     padding: 28px;
-    border: 1px solid rgba(8, 45, 116, 0.08);
-    border-radius: var(--radius);
-    background: var(--white);
-    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--primary);
+    box-shadow: var(--shadow-lg);
+    isolation: isolate;
+  }
+
+  .why-panel-heading,
+  .why-item {
+    position: relative;
+    z-index: 1;
+  }
+
+  .why-panel-heading > span {
+    color: #ff9b70;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .why-panel-heading h3 {
+    max-width: 400px;
+    margin-top: 8px;
+    color: var(--white);
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  .why-watermark {
+    position: absolute;
+    z-index: -1;
+    right: -72px;
+    bottom: -125px;
+    width: 300px;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(38, 119, 232, 0.26), rgba(252, 79, 0, 0.2));
+    filter: blur(2px);
+    -webkit-mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
+    mask: url("/brand/polos-isotipo.svg") center / contain no-repeat;
   }
 
   .why-item {
@@ -58,7 +99,7 @@ const points = [
     gap: 18px;
     align-items: center;
     padding: 18px 0;
-    border-bottom: 1px solid rgba(8, 45, 116, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .why-item:last-child {
@@ -71,7 +112,7 @@ const points = [
   }
 
   .why-item p {
-    color: var(--black);
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 650;
   }
 
